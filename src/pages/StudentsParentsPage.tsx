@@ -55,8 +55,12 @@ const faqs = [
 ];
 
 export function StudentsParentsPage() {
-  const [interestState, setInterestState] = useState<"idle" | "submitting" | "done" | "error">("idle");
-  const [updatesState, setUpdatesState] = useState<"idle" | "submitting" | "done" | "error">("idle");
+  const [interestState, setInterestState] = useState<
+    "idle" | "submitting" | "done" | "error"
+  >("idle");
+  const [updatesState, setUpdatesState] = useState<
+    "idle" | "submitting" | "done" | "error"
+  >("idle");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const handleInterestSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -287,38 +291,38 @@ export function StudentsParentsPage() {
                 />
               </label>
               <label>
-                Student First Name
-                <input
-                  type="text"
-                  name="student-name"
-                  placeholder="Student's first name"
-                  required
-                />
-              </label>
-              <label>
-                Student Grade Level
-                <input
-                  type="text"
-                  name="grade"
-                  placeholder="e.g. 7th grade or 10th grade"
-                  required
-                />
-              </label>
-              <label>
                 Email Address
                 <input
                   type="email"
-                  name="email"
+                  name="interest-email"
                   placeholder="you@example.com"
                   required
                 />
               </label>
               <label>
                 Phone Number
-                <input type="tel" name="phone" placeholder="Optional" />
+                <input
+                  type="tel"
+                  name="interest-phone"
+                  placeholder="555-555-5555"
+                />
               </label>
-              <button className="button button-primary" type="submit" disabled={interestState === "submitting"}>
-                {interestState === "submitting" ? "Sending…" : "Join the Student Interest List"}
+              <label>
+                Message
+                <textarea
+                  name="interest-message"
+                  rows={4}
+                  placeholder="Tell us more about your interest."
+                />
+              </label>
+              <button
+                className="button button-primary"
+                type="submit"
+                disabled={interestState === "submitting"}
+              >
+                {interestState === "submitting"
+                  ? "Sending…"
+                  : "Join the Student Interest List"}
               </button>
               {interestState === "done" && (
                 <p className="form-success" role="status">
@@ -329,7 +333,10 @@ export function StudentsParentsPage() {
               {interestState === "error" && (
                 <p className="form-error" role="alert">
                   Something went wrong. Please try again or email{" "}
-                  <a href="mailto:info@techpathwaysinitiative.org">info@techpathwaysinitiative.org</a>.
+                  <a href="mailto:info@techpathwaysinitiative.org">
+                    info@techpathwaysinitiative.org
+                  </a>
+                  .
                 </p>
               )}
             </form>
@@ -369,8 +376,14 @@ export function StudentsParentsPage() {
                   <option value="community">Community Member</option>
                 </select>
               </label>
-              <button className="button button-primary" type="submit" disabled={updatesState === "submitting"}>
-                {updatesState === "submitting" ? "Sending…" : "Receive Program Updates"}
+              <button
+                className="button button-primary"
+                type="submit"
+                disabled={updatesState === "submitting"}
+              >
+                {updatesState === "submitting"
+                  ? "Sending…"
+                  : "Receive Program Updates"}
               </button>
               {updatesState === "done" && (
                 <p className="form-success" role="status">
@@ -380,7 +393,10 @@ export function StudentsParentsPage() {
               {updatesState === "error" && (
                 <p className="form-error" role="alert">
                   Something went wrong. Please try again or email{" "}
-                  <a href="mailto:info@techpathwaysinitiative.org">info@techpathwaysinitiative.org</a>.
+                  <a href="mailto:info@techpathwaysinitiative.org">
+                    info@techpathwaysinitiative.org
+                  </a>
+                  .
                 </p>
               )}
             </form>
